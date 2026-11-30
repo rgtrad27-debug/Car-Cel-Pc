@@ -1,0 +1,39 @@
+name: Build Car & Cel para Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'carcel-pc.html'
+      - 'main.js'
+      - 'package.json'
+      - '.github/workflows/build-pc-exe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Validar JavaScript da aplicação
+        shell: pwsh
+        run: |
+          $html = Get-Content carcel-pc.html -Raw
+          $script = [regex]::Match($html, '(?s)<script>(.*?)</script>').Groups[1].Value
+          Set-Content -Path app-check.js -Value $script
+          node --check app-check.js
+      - name: Instalar dependências
+        run: npm install
+      - name: Gerar instalador e versão portátil
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Car-Cel-PC-Windows
+          path: |
+            dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
