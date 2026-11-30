@@ -1,0 +1,43 @@
+{
+  "name": "car-cel-pc",
+  "version": "1.0.0",
+  "description": "Car & Cel — Sistema de gestão para assistência técnica",
+  "main": "main.js",
+  "author": "Car & Cel",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "br.com.carcel.desktop",
+    "productName": "Car & Cel",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "carcel-pc.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Car-Cel-Portable.exe"
+    }
+  }
+}
